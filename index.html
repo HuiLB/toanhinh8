@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hình học phẳng lớp 8 – Dấu hiệu nhận biết</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eaf0f7;--card:#fff;--fg:#14213d;--mut:#5b6b85;--line:#cdd8e6;--acc:#1f4fd8;--accbg:#e3ebff;--ok:#12805a;--fig:#1f4fd8;--mk:#d6283a;--grid:#d5e3f3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e131c;--card:#161e2d;--fg:#e6ecf8;--mut:#98a6c0;--line:#2a3750;--acc:#8fb4ff;--accbg:#1f2c4d;--ok:#4cd49a;--fig:#8fb4ff;--mk:#ff7f8a;--grid:#22304a}}
+:root[data-theme=dark]{--bg:#0e131c;--card:#161e2d;--fg:#e6ecf8;--mut:#98a6c0;--line:#2a3750;--acc:#8fb4ff;--accbg:#1f2c4d;--ok:#4cd49a;--fig:#8fb4ff;--mk:#ff7f8a;--grid:#22304a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:18px 14px 40px}
+h1{font-size:clamp(22px,4.5vw,32px);line-height:1.2;margin:6px 0;font-weight:700}
+.sub{color:var(--mut);margin:0 0 12px;max-width:72ch}
+button{font:inherit;color:inherit;cursor:pointer}
+.prog{display:flex;align-items:center;gap:10px;margin:10px 0}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+#rs{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 10px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mut);margin:6px 0 14px}
+.leg b{color:var(--mk);font-size:15px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.tab{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.tab.on{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.def{background:var(--card);border-left:4px solid var(--mk);padding:10px 14px;border-radius:4px 10px 10px 4px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--mk);border-radius:4px 12px 12px 4px;padding:14px;margin:14px 0}
+.hd{font-weight:600;font-size:16px;margin-bottom:10px}
+.tag{display:inline-block;background:var(--accbg);color:var(--acc);border-radius:6px;padding:1px 9px;margin-right:6px;font-size:13px}
+.row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.sh{fill:var(--accbg);fill-opacity:.7;stroke:var(--fig);stroke-width:2.5;stroke-linejoin:round}
+.mk{fill:none;stroke:var(--mk);stroke-width:2}
+.dg{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 4}
+.gr{fill:none;stroke:var(--grid);stroke-width:1}
+.pt{fill:var(--fig)}
+.lb{fill:var(--fg);font:600 15px 'Be Vietnam Pro',system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;min-height:4px}
+.chips span{background:var(--accbg);border-radius:6px;padding:1px 9px;font-size:13px;font-variant-numeric:tabular-nums}
+.sl{display:grid;grid-template-columns:130px 1fr 34px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.sl input{width:100%;accent-color:var(--acc)}
+.gk{background:var(--bg);border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.lt{font-weight:600;margin-bottom:4px}
+.ck{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px dashed var(--line);cursor:pointer}
+.ck input{margin-top:5px;accent-color:var(--ok);width:16px;height:16px;flex:none}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--ok)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>📐 Hình học phẳng lớp 8 – Dấu hiệu nhận biết</h1>
+<p class="sub">Toán 8 · Kết nối tri thức với cuộc sống · Chương Tứ giác. Mỗi dấu hiệu có một hình riêng: kéo thanh trượt để đổi kích thước, các điều kiện của dấu hiệu vẫn được giữ nguyên. Ô lưới trên hình là 1 cm.</p>
+<div class="prog"><div class="bar"><i id="bar"></i></div><span id="pt"></span><button id="rs">Xóa dấu tích</button></div>
+<div class="leg"><span><b>▸</b> hai cạnh song song</span><span><b>ǀ ǀǀ</b> cùng số gạch: độ dài bằng nhau</span><span><b>⌒</b> cùng số cung: góc bằng nhau</span><span><b>∟</b> góc vuông</span><span>nét đứt: đường chéo</span></div>
+<div class="tabs" id="tabs"></div>
+<div class="def" id="def"></div>
+<div id="cards"></div>
+<p class="sub">Phát biểu dấu hiệu bám theo mạch kiến thức của sách; hãy đối chiếu từng chữ với SGK khi trình bày bài.</p>
+</div>
+<script>
+const $=id=>document.getElementById(id),U=20,f1=n=>n.toFixed(1),rad=d=>d*Math.PI/180;
+const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]],add=(p,q)=>[p[0]+q[0],p[1]+q[1]],sc=(v,k)=>[v[0]*k,v[1]*k],len=v=>Math.hypot(v[0],v[1]),unit=v=>sc(v,1/(len(v)||1));
+const ang=(V,p,q)=>{const u=sub(p,V),w=sub(q,V);return Math.acos(Math.max(-1,Math.min(1,(u[0]*w[0]+u[1]*w[1])/(len(u)*len(w)))))*180/Math.PI};
+const X=(A,C,B,D)=>{const d=(A[0]-C[0])*(B[1]-D[1])-(A[1]-C[1])*(B[0]-D[0]),a=A[0]*C[1]-A[1]*C[0],b=B[0]*D[1]-B[1]*D[0];return[(a*(B[0]-D[0])-(A[0]-C[0])*b)/d,(a*(B[1]-D[1])-(A[1]-C[1])*b)/d]};
+const L=(a,b,c)=>`<line class="${c}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+
+/* Bộ dựng hình: mỗi hình có thanh trượt (ps) và hàm tính tọa độ đỉnh (f) */
+const B={
+P:{ps:[['a','Cạnh AB',110,200,150],['b','Cạnh AD',70,130,100],['t','Góc A (độ)',50,120,70]],f:p=>{const A=[100,215],D=[A[0]+p.b*Math.cos(rad(p.t)),A[1]-p.b*Math.sin(rad(p.t))],Bb=[A[0]+p.a,215];return{A,B:Bb,C:add(Bb,sub(D,A)),D}}},
+H:{ps:[['s','Cạnh',80,140,110],['t','Góc A (độ)',50,120,70]],f:p=>B.P.f({a:p.s,b:p.s,t:p.t})},
+R:{ps:[['a','Chiều dài AB',110,230,170],['b','Chiều rộng AD',60,150,100]],f:p=>({A:[110,225],B:[110+p.a,225],C:[110+p.a,225-p.b],D:[110,225-p.b]})},
+V:{ps:[['s','Cạnh',70,170,120]],f:p=>B.R.f({a:p.s,b:p.s})},
+T:{ps:[['a','Đáy lớn AB',170,280,230],['c','Đáy nhỏ CD',70,150,110],['h','Chiều cao',70,150,110]],f:p=>({A:[220-p.a/2,225],B:[220+p.a/2,225],C:[220+p.c/2,225-p.h],D:[220-p.c/2,225-p.h]})},
+Q:{ps:[['x','Đỉnh D: ngang',60,180,110],['y','Đỉnh D: dọc',50,130,70]],f:p=>({A:[80,220],B:[320,220],C:[350,110],D:[p.x,p.y]})}
+};
+const geo=(bk,p)=>{const P=B[bk].f(p);P.O=X(P.A,P.C,P.B,P.D);return P};
+
+/* Ký hiệu trên hình: t = gạch bằng nhau, p = mũi tên song song, r = góc vuông, a = cung góc bằng nhau, d = nét đứt */
+function draw(P,mk){
+let s='<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path class="gr" d="M20 0H0V20"/></pattern></defs><rect width="440" height="270" fill="url(#g)" stroke="none"/>';
+s+=`<polygon class="sh" points="${'ABCD'.split('').map(k=>P[k]).join(' ')}"/>`;
+mk.forEach(m=>{const k=m[0];
+if(k=='d')m.slice(1).forEach(g=>s+=L(P[g[0]],P[g[1]],'dg'));
+else if(k=='t'||k=='p')m.slice(2).forEach(g=>{const a=P[g[0]],b=P[g[1]],u=unit(sub(b,a)),n=[-u[1],u[0]],c=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+for(let i=0;i<m[1];i++){const z=add(c,sc(u,(i-(m[1]-1)/2)*(k=='t'?6:9)));
+s+=k=='t'?L(add(z,sc(n,7)),add(z,sc(n,-7)),'mk'):`<polyline class="mk" points="${add(add(z,sc(u,-4)),sc(n,5))} ${add(z,sc(u,3))} ${add(add(z,sc(u,-4)),sc(n,-5))}"/>`}})
+else if(k=='r'){const V=P[m[1]],u=unit(sub(P[m[2]],V)),w=unit(sub(P[m[3]],V)),a=add(V,sc(u,13));s+=`<polyline class="mk" points="${a} ${add(a,sc(w,13))} ${add(V,sc(w,13))}"/>`}
+else if(k=='a'){const V=P[m[2]],u=unit(sub(P[m[3]],V)),w=unit(sub(P[m[4]],V)),sw=u[0]*w[1]-u[1]*w[0]>0?1:0;
+for(let i=0;i<m[1];i++){const r=22+i*6;s+=`<path class="mk" d="M${add(V,sc(u,r))} A${r} ${r} 0 0 ${sw} ${add(V,sc(w,r))}"/>`}}});
+const G=['A','B','C','D'].reduce((g,k)=>add(g,sc(P[k],.25)),[0,0]);
+'ABCD'.split('').forEach(k=>{const v=P[k],l=add(v,sc(unit(sub(v,G)),15));s+=`<circle class="pt" cx="${v[0]}" cy="${v[1]}" r="3.5"/><text class="lb" x="${l[0]}" y="${l[1]+5}" text-anchor="middle">${k}</text>`});
+if(JSON.stringify(mk).includes('O')){const v=P.O;s+=`<circle class="pt" cx="${v[0]}" cy="${v[1]}" r="3"/><text class="lb" x="${v[0]+11}" y="${v[1]-6}" text-anchor="middle">O</text>`}
+return`<svg viewBox="0 0 440 270" role="img" aria-label="Hình minh họa dấu hiệu">${s}</svg>`}
+
+/* Số đo thực tế đo trên hình để đối chiếu với điều kiện */
+function ms(t,P){const v='ABCD',nb=(l,d)=>P[v[(v.indexOf(l)+d+4)%4]];
+if(t=='Σ')return'Tổng bốn góc = '+f1(v.split('').reduce((s,l)=>s+ang(P[l],nb(l,-1),nb(l,1)),0))+'°';
+if(t[0]=='∠'){const l=t.slice(1);return t+' = '+f1(l.length==1?ang(P[l],nb(l,-1),nb(l,1)):ang(P[l[1]],P[l[0]],P[l[2]]))+'°'}
+return t+' = '+f1(len(sub(P[t[0]],P[t[1]]))/U)+' cm'}
+
+const RA=[['r','A','B','D'],['r','B','A','C'],['r','C','B','D'],['r','D','C','A']],TS=['t',1,'AB','BC','CD','DA'],PP=[['p',1,'AB','DC'],['p',2,'AD','BC']],DG=['d','AC','BD'];
+const S=[
+{n:'Tứ giác',b:'Q',d:'Tứ giác ABCD gồm bốn đoạn thẳng AB, BC, CD, DA, trong đó không có hai đoạn nào cùng nằm trên một đường thẳng. Các đỉnh A, B, C, D; các cạnh AB, BC, CD, DA; hai đường chéo AC, BD.',s:[
+{l:'Định lí',t:'Tổng các góc của một tứ giác bằng 360°.',c:['ABCD là tứ giác lồi (kéo thanh trượt để đổi dạng)','Ghi số đo bốn góc ∠A, ∠B, ∠C, ∠D trên hình'],k:'∠A + ∠B + ∠C + ∠D = 360°',m:[['a',1,'A','B','D'],['a',2,'B','A','C'],['a',3,'C','B','D'],['a',4,'D','A','C']],x:['∠A','∠B','∠C','∠D','Σ']}]},
+{n:'Hình thang cân',b:'T',d:'Hình thang là tứ giác có hai cạnh đối song song (hai cạnh song song gọi là hai đáy). Hình thang cân là hình thang có hai góc kề một đáy bằng nhau. Trong hình thang cân, hai cạnh bên bằng nhau và hai đường chéo bằng nhau.',s:[
+{l:'Nhận biết hình thang',t:'Tứ giác có hai cạnh đối song song là hình thang.',c:['AB ∥ CD (hai mũi tên ▸ trên hình)'],k:'ABCD là hình thang với hai đáy AB, CD',m:[['p',1,'AB','DC']],x:[]},
+{l:'Dấu hiệu 1 (định nghĩa)',t:'Hình thang có hai góc kề một đáy bằng nhau là hình thang cân.',c:['ABCD là hình thang (AB ∥ CD)','∠A = ∠B: hai góc kề đáy AB (cùng một cung trên hình)'],k:'ABCD là hình thang cân',m:[['p',1,'AB','DC'],['a',1,'A','B','D'],['a',1,'B','A','C']],x:['∠A','∠B']},
+{l:'Dấu hiệu 2',t:'Hình thang có hai đường chéo bằng nhau là hình thang cân.',c:['ABCD là hình thang (AB ∥ CD)','AC = BD: hai đường chéo nét đứt, cùng một gạch'],k:'ABCD là hình thang cân',m:[['p',1,'AB','DC'],DG,['t',1,'AC','BD']],x:['AC','BD']}]},
+{n:'Hình bình hành',b:'P',d:'Hình bình hành là tứ giác có các cạnh đối song song.',s:[
+{l:'Định nghĩa',t:'Tứ giác có các cạnh đối song song là hình bình hành.',c:['AB ∥ CD (một mũi tên ▸)','AD ∥ BC (hai mũi tên ▸▸)'],k:'ABCD là hình bình hành',m:PP,x:[]},
+{t:'Tứ giác có hai cạnh đối song song và bằng nhau là hình bình hành.',c:['AB ∥ CD (▸)','AB = CD (cùng một gạch)'],k:'ABCD là hình bình hành',m:[['p',1,'AB','DC'],['t',1,'AB','DC']],x:['AB','CD']},
+{t:'Tứ giác có các cạnh đối bằng nhau là hình bình hành.',c:['AB = CD (một gạch)','AD = BC (hai gạch)'],k:'ABCD là hình bình hành',m:[['t',1,'AB','DC'],['t',2,'AD','BC']],x:['AB','CD','AD','BC']},
+{t:'Tứ giác có các góc đối bằng nhau là hình bình hành.',c:['∠A = ∠C (một cung)','∠B = ∠D (hai cung)'],k:'ABCD là hình bình hành',m:[['a',1,'A','B','D'],['a',1,'C','B','D'],['a',2,'B','A','C'],['a',2,'D','A','C']],x:['∠A','∠C','∠B','∠D']},
+{t:'Tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình bình hành.',c:['AC cắt BD tại O','OA = OC (một gạch)','OB = OD (hai gạch)'],k:'ABCD là hình bình hành',m:[DG,['t',1,'AO','OC'],['t',2,'BO','OD']],x:['AO','OC','BO','OD']}]},
+{n:'Hình chữ nhật',b:'R',d:'Hình chữ nhật là tứ giác có bốn góc vuông. Hình chữ nhật là hình bình hành đặc biệt; hai đường chéo bằng nhau và cắt nhau tại trung điểm của mỗi đường.',s:[
+{l:'Định nghĩa',t:'Tứ giác có bốn góc vuông là hình chữ nhật.',c:['∠A = 90°','∠B = 90°','∠C = 90°','∠D = 90°'],k:'ABCD là hình chữ nhật',m:RA,x:['∠A','∠B','∠C','∠D']},
+{t:'Tứ giác có ba góc vuông là hình chữ nhật.',c:['∠A = 90°','∠B = 90°','∠C = 90°'],k:'ABCD là hình chữ nhật (∠D = 360° − 3 · 90° = 90°)',m:RA.slice(0,3),x:['∠A','∠B','∠C','∠D']},
+{t:'Hình bình hành có một góc vuông là hình chữ nhật.',c:['ABCD là hình bình hành (AB ∥ CD, AD ∥ BC)','∠A = 90° (ô vuông tại A)'],k:'ABCD là hình chữ nhật',m:[...PP,RA[0]],x:['∠A']},
+{t:'Hình bình hành có hai đường chéo bằng nhau là hình chữ nhật.',c:['ABCD là hình bình hành','AC = BD: hai đường chéo nét đứt, cùng một gạch'],k:'ABCD là hình chữ nhật',m:[...PP,DG,['t',1,'AC','BD']],x:['AC','BD']}]},
+{n:'Hình thoi',b:'H',d:'Hình thoi là tứ giác có bốn cạnh bằng nhau. Hình thoi là hình bình hành đặc biệt; hai đường chéo vuông góc với nhau và là các đường phân giác của các góc của hình thoi.',s:[
+{l:'Định nghĩa',t:'Tứ giác có bốn cạnh bằng nhau là hình thoi.',c:['AB = BC = CD = DA (cùng một gạch)'],k:'ABCD là hình thoi',m:[TS],x:['AB','BC','CD','DA']},
+{t:'Hình bình hành có hai cạnh kề bằng nhau là hình thoi.',c:['ABCD là hình bình hành','AB = AD: hai cạnh kề (cùng một gạch)'],k:'ABCD là hình thoi',m:[...PP,['t',1,'AB','AD']],x:['AB','AD']},
+{t:'Hình bình hành có hai đường chéo vuông góc với nhau là hình thoi.',c:['ABCD là hình bình hành','AC ⊥ BD tại O (ô vuông tại O)'],k:'ABCD là hình thoi',m:[...PP,DG,['r','O','A','B']],x:['∠AOB']},
+{t:'Hình bình hành có một đường chéo là đường phân giác của một góc là hình thoi.',c:['ABCD là hình bình hành','AC là phân giác của ∠A: ∠BAC = ∠CAD (cùng một cung)'],k:'ABCD là hình thoi',m:[...PP,['d','AC'],['a',1,'A','B','C'],['a',1,'A','C','D']],x:['∠BAC','∠CAD']}]},
+{n:'Hình vuông',b:'V',d:'Hình vuông là tứ giác có bốn góc vuông và bốn cạnh bằng nhau. Hình vuông vừa là hình chữ nhật, vừa là hình thoi.',s:[
+{l:'Định nghĩa',t:'Tứ giác có bốn góc vuông và bốn cạnh bằng nhau là hình vuông.',c:['∠A = ∠B = ∠C = ∠D = 90° (bốn ô vuông)','AB = BC = CD = DA (cùng một gạch)'],k:'ABCD là hình vuông',m:[...RA,TS],x:['∠A','AB','BC']},
+{t:'Hình chữ nhật có hai cạnh kề bằng nhau là hình vuông.',c:['ABCD là hình chữ nhật (bốn góc vuông)','AB = AD: hai cạnh kề (cùng một gạch)'],k:'ABCD là hình vuông',m:[...RA,['t',1,'AB','AD']],x:['AB','AD']},
+{t:'Hình chữ nhật có hai đường chéo vuông góc với nhau là hình vuông.',c:['ABCD là hình chữ nhật','AC ⊥ BD tại O (ô vuông tại O)'],k:'ABCD là hình vuông',m:[...RA,DG,['r','O','A','B']],x:['∠AOB']},
+{t:'Hình chữ nhật có một đường chéo là đường phân giác của một góc là hình vuông.',c:['ABCD là hình chữ nhật','AC là phân giác của ∠A: ∠BAC = ∠CAD (cùng một cung)'],k:'ABCD là hình vuông',m:[...RA,['d','AC'],['a',1,'A','B','C'],['a',1,'A','C','D']],x:['∠BAC','∠CAD']},
+{t:'Hình thoi có một góc vuông là hình vuông.',c:['ABCD là hình thoi (bốn cạnh bằng nhau)','∠A = 90° (ô vuông tại A)'],k:'ABCD là hình vuông',m:[TS,RA[0]],x:['∠A']},
+{t:'Hình thoi có hai đường chéo bằng nhau là hình vuông.',c:['ABCD là hình thoi (bốn cạnh bằng nhau)','AC = BD: hai đường chéo nét đứt, cùng hai gạch'],k:'ABCD là hình vuông',m:[TS,DG,['t',2,'AC','BD']],x:['AC','BD']}]}
+];
+
+let cur=0,st={},done={};
+try{done=JSON.parse(localStorage.getItem('h8')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('h8',JSON.stringify(done))}catch(e){}};
+$('tabs').innerHTML=S.map((T,a)=>`<button class="tab" data-a="${a}"></button>`).join('');
+const tabs=document.querySelectorAll('.tab');
+
+function upd(i){const g=S[cur].s[i],P=geo(g.b||S[cur].b,st[i]);$('f'+i).innerHTML=draw(P,g.m);$('m'+i).innerHTML=g.x.map(t=>`<span>${ms(t,P)}</span>`).join('')}
+function render(){const T=S[cur];let n=0;st={};
+$('def').innerHTML=`<b>${T.n}.</b> ${T.d}`;
+$('cards').innerHTML=T.s.map((g,i)=>{const lab=g.l||'Dấu hiệu '+(++n),ps=B[g.b||T.b].ps;st[i]={};ps.forEach(q=>st[i][q[0]]=q[4]);
+const it=g.c.map(x=>'<b>Kiểm tra:</b> '+x).concat('<b>Kết luận:</b> '+g.k);
+const ck=it.map((x,j)=>`<label class="ck"><input type="checkbox" data-k="${cur}.${i}.${j}"${done[cur+'.'+i+'.'+j]?' checked':''}><span>${x}</span></label>`).join('');
+return`<section class="card"><div class="hd"><span class="tag">${lab}</span>${g.t}</div><div class="row"><div><div id="f${i}"></div><div class="chips" id="m${i}"></div>${ps.map(q=>`<label class="sl">${q[1]}<input type="range" min="${q[2]}" max="${q[3]}" value="${q[4]}" data-c="${i}" data-p="${q[0]}"><output>${q[4]}</output></label>`).join('')}</div><div><div class="gk"><b>GT:</b> ${g.c.join('; ')}<br><b>KL:</b> ${g.k}</div><div class="lt">List dò bài</div>${ck}</div></div></section>`}).join('');
+T.s.forEach((g,i)=>upd(i));
+tabs.forEach((b,a)=>b.classList.toggle('on',a==cur))}
+function prog(){let d=0,t=0;S.forEach((T,a)=>{let td=0;T.s.forEach((g,i)=>{td+=g.c.concat(0).every((_,j)=>done[a+'.'+i+'.'+j])?1:0});d+=td;t+=T.s.length;tabs[a].textContent=`${T.n} ${td}/${T.s.length}`});
+$('bar').style.width=(100*d/t)+'%';$('pt').textContent=`Đã dò ${d}/${t} dấu hiệu`}
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.p){const i=+t.dataset.c;st[i][t.dataset.p]=+t.value;t.nextElementSibling.textContent=t.value;upd(i)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.k){done[t.dataset.k]=t.checked;save();prog()}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=+b.dataset.a;render()}});
+$('rs').onclick=()=>{done={};save();render();prog()};
+render();prog();
+</script>
+</body>
+</html>
